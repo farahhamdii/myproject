@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Movie List</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      padding: 40px 20px;
+      margin: 0;
+      background-image: url("images/list-back.jpeg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    h2 {
+      text-align: center;
+      color: #df132e;
+      margin-bottom: 40px;
+      font-size: 35px;
+    }
+
+    .my-movie-item {
+      display: flex;
+      align-items: center;
+      background-color: #222;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px auto;
+      max-width: 700px;
+      gap: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+    .my-movie-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .my-movie-item img {
+      width: 100px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .my-movie-item h4 {
+      margin: 0;
+      flex: 1;
+      color: white;
+      font-size: 18px;
+    }
+
+    .remove-btn {
+      background: #df132e;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .remove-btn:hover {
+      background: #b50c22;
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #aaa;
+      font-size: 18px;
+      margin: 40px 0;
+    }
+
+    .back-btn {
+      display: block;
+      width: 200px;
+      margin: 40px auto;
+      text-align: center;
+      background-color: #333;
+      color: white;
+      padding: 12px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-btn:hover {
+      background-color: #555;
+    }
+
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 30px;
+        padding: 0 10px;
+      }
+
+      .my-movie-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        margin: 10px 10px;
+      }
+
+      .my-movie-item img {
+        width: 80px;
+        height: 110px;
+      }
+
+      .my-movie-item h4 {
+        font-size: 16px;
+      }
+
+      .remove-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 26px;
+        padding: 0 15px;
+      }
+
+      .my-movie-item {
+        flex-direction: row;
+        gap: 8px;
+        padding: 10px;
+        margin: 8px 5px;
+      }
+
+      .my-movie-item img {
+        width: 70px;
+        height: 100px;
+      }
+
+      .my-movie-item h4 {
+        font-size: 15px;
+      }
+
+      .remove-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      .back-btn {
+        width: 180px;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2><i class="fa-solid fa-list"></i> My Watchlist</h2>
+  <div id="my-movies-list">
+  </div>
+  <a href="index.html" class="back-btn">← Back to Home</a>
+  <script>
+    function displayMyList() {
+      const container = document.getElementById("my-movies-list");
+      const movieList = JSON.parse(localStorage.getItem("myMovieList")) || [];
+
+      if (movieList.length === 0) {
+        container.innerHTML = '<p class="empty-message">List is Empty</p>';
+        return;
+      }
+
+      container.innerHTML = movieList.map((movie, index) => `
+        <div class="my-movie-item">
+          <img src="${movie.img}" alt="${movie.title}">
+          <h4>${movie.title}</h4>
+          <button class="remove-btn" onclick="removeMovie(${index})">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removeMovie(index) {
+      let movieList = JSON.parse(localStorage.getItem("myMovieList")) || [];
+      const title = movieList[index].title;
+
+      movieList.splice(index, 1);
+      localStorage.setItem("myMovieList", JSON.stringify(movieList));
+
+      alert(`"${title}" Deleted successfully`);
+      displayMyList();
+    }
+
+    displayMyList();
+  </script>
+
+</body>
+</html>
