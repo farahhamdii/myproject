@@ -15,7 +15,7 @@
 
 <body>
   <header>
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: rgba(51, 49, 49, 0.7);">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: rgba(70, 67, 67, 0.5);">
       <div class="container-fluid">
         <a class="navbar-brand text-white" href="#" style="font-size: 25px;">
           <i class="fa-solid fa-clapperboard" style="margin-right: 8px;"></i>Movix
@@ -41,7 +41,7 @@
             </li>
             <li class="nav-item mx-3">
               <a class="nav-link text-white" href="#soon" style="font-size: 18px;">
-                <i class="fa-solid fa-film"></i> Coming Soon
+                <i class="fas fa-hourglass-half"></i> Coming Soon
               </a>
             </li>
             <li class="nav-item dropdown mx-3">
@@ -58,7 +58,7 @@
             </li>
             <a href="#start" class="start" >Start</a>
           </ul>
-
+          
          <form class="d-flex search" role="search">
         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
         <i class="fas fa-search" style="margin-top: 6px; width:30px;"></i>
@@ -263,7 +263,7 @@
           <h3>UP</h3>
           <span>96 min | Adventure, Comedy</span>
           <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 8.2/10</p>
-          <button class="add-to-list-btn"onclick="add()">
+          <button class="add-to-list-btn"onclick="addToMyList('UP', 'images/UP.jpg')">
           <i class="fas fa-plus"></i> Add to List
           </button>
         </div>
@@ -277,7 +277,7 @@
           <h3>Tangled</h3>
           <span>100 min | Animation, Adventure</span>
           <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 7.7/10</p>
-          <button class="add-to-list-btn"onclick="add()">
+          <button class="add-to-list-btn"onclick="addToMyList('Tangled', 'images/Tangled.jpg')">
           <i class="fas fa-plus"></i> Add to List
           </button>
         </div>
@@ -292,7 +292,7 @@
           <h3>Finding Nemo</h3>
           <span>100 min | Animation, Adventure</span>
           <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 8.1/10</p>
-          <button class="add-to-list-btn"onclick="add()">
+          <button class="add-to-list-btn"onclick="addToMyList('Nemo', 'images/Nemo.jpg')">
           <i class="fas fa-plus"></i> Add to List
           </button>
         </div>
@@ -307,7 +307,7 @@
           <h3>Zootopia</h3>
           <span>108 min | Animation, Comedy</span>
           <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 8.0/10</p>
-           <button class="add-to-list-btn"onclick="add()">
+           <button class="add-to-list-btn"onclick="addToMyList('Zootopia', 'images/Zootopia.jpg')">
           <i class="fas fa-plus"></i> Add to List
           </button>
         </div>
@@ -322,7 +322,7 @@
           <h3>Alice in Wonderland</h3>
           <span>108 min | Fantasy, Adventure </span>
           <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 6.4/10</p>
-          <button class="add-to-list-btn" onclick="add()">
+          <button class="add-to-list-btn" onclick="addToMyList('Alice in Wonderland', 'images/Alice.jpg')">
           <i class="fas fa-plus"></i> Add to List
           </button>
         </div>
@@ -351,7 +351,7 @@
             <a href="movie-details2.html"><h3>The Queen’s Gambit</h3></a>
             <span>Drama, History</span>
             <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 8.6/10</p>
-            <button class="add-to-list-btn" onclick="add()">
+            <button class="add-to-list-btn" onclick="addToMyList('The Queen’s Gambit', 'images/the queen gambit.jpg')">
               <i class="fas fa-plus"></i> Add to List
             </button>
           </div>
@@ -366,7 +366,7 @@
             <h3>Peaky Blinders</h3>
             <span>Crime, Drama</span>
             <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 8.8/10</p>
-            <button class="add-to-list-btn" onclick="add()">
+            <button class="add-to-list-btn" onclick="addToMyList('Peaky Blinders', 'images/Peaky Blinders _ Poster design on Behance.jpg')">
               <i class="fas fa-plus"></i> Add to List
             </button>
           </div>
@@ -381,7 +381,7 @@
             <h3>Anne with an E</h3>
             <span>Drama, Family</span>
             <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 8.7/10</p>
-            <button class="add-to-list-btn" onclick="add()">
+            <button class="add-to-list-btn" onclick="addToMyList('Anne with an E', 'images/Anne with an e.jpg')">
               <i class="fas fa-plus"></i> Add to List
             </button>
           </div>
@@ -396,7 +396,7 @@
             <h3>Squid Game</h3>
             <span>Action, Drama, Thriller</span>
             <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 8.0/10</p>
-            <button class="add-to-list-btn" onclick="add()">
+            <button class="add-to-list-btn"  onclick="addToMyList('Squid Game', 'images/Squid Game.jpg')">
               <i class="fas fa-plus"></i> Add to List
             </button>
           </div>
@@ -411,7 +411,7 @@
             <h3>Stranger Things</h3>
             <span>Drama, Fantasy, Horror</span>
             <p>IMDb Rating : <i class="fa-solid fa-star" style="color: yellow;"></i> 8.7/10</p>
-            <button class="add-to-list-btn" onclick="add()">
+            <button class="add-to-list-btn" onclick="addToMyList('Stranger Things', 'images/stranger things.jpg')">
               <i class="fas fa-plus"></i> Add to List
             </button>
           </div>
